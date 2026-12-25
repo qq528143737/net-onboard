@@ -14,7 +14,7 @@ where python >nul 2>nul
 if errorlevel 1 (
   echo   [X] 没找到 python。
   echo       请先安装 Python 3.9+ ，安装时勾选 "Add python.exe to PATH"
-  echo       下载: https://www.python.org/downloads/
+  echo       下载： https://www.python.org/downloads/
   echo.
   pause
   exit /b 1
@@ -42,7 +42,7 @@ if errorlevel 1 (
   echo   [3/4] 依赖不全，正在安装（首次约 1-2 分钟）...
   python -m pip install -r requirements.txt
   if errorlevel 1 (
-    echo   [X] 依赖安装失败。可试国内源:
+    echo   [X] 依赖安装失败。可试国内源：
     echo       python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
     echo.
     pause
@@ -56,7 +56,7 @@ rem ---------- 4. 启动 ----------
 echo   [4/4] 启动中，浏览器会自动打开 ...
 echo.
 echo   地址 : http://127.0.0.1:8000
-  echo   停止 : 关掉本窗口，或双击 stop.bat
+echo   停止 : 关掉本窗口，或双击 stop.bat
 echo   ------------------------------------------------
 echo.
 
