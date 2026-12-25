@@ -1,0 +1,33 @@
+sysname {{ hostname }}
+
+vlan {{ mgmt_vlan }}
+quit
+interface Vlanif{{ mgmt_vlan }}
+ ip address {{ mgmt_ip }} {{ mgmt_mask }}
+ undo shutdown
+quit
+
+aaa
+ local-user {{ admin_user }} password irreversible-cipher {{ admin_password }}
+ local-user {{ admin_user }} privilege level 15
+ local-user {{ admin_user }} service-type ssh
+ local-user {{ admin_user }} service-type terminal
+quit
+stelnet server enable
+ssh user {{ admin_user }} authentication-type password
+ssh user {{ admin_user }} service-type stelnet
+undo telnet server enable
+
+{% if ntp_server %}
+ntp-service unicast-server {{ ntp_server }}
+{% endif %}
+{% if syslog_server %}
+info-center loghost {{ syslog_server }}
+{% endif %}
+{% if snmp_location %}
+snmp-agent
+snmp-agent sys-info location {{ snmp_location }}
+{% endif %}
+{% if domain_name %}
+dns domain {{ domain_name }}
+{% endif %}

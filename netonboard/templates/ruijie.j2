@@ -1,0 +1,25 @@
+hostname {{ hostname }}
+
+vlan {{ mgmt_vlan }}
+exit
+interface VLAN {{ mgmt_vlan }}
+ ip address {{ mgmt_ip }} {{ mgmt_mask }}
+ no shutdown
+exit
+
+username {{ admin_user }} privilege 15 password {{ admin_password }}
+enable service ssh-server
+no enable service telnet-server
+
+{% if ntp_server %}
+ntp server {{ ntp_server }}
+{% endif %}
+{% if syslog_server %}
+logging server {{ syslog_server }}
+{% endif %}
+{% if snmp_location %}
+snmp-server location {{ snmp_location }}
+{% endif %}
+{% if domain_name %}
+ip domain-name {{ domain_name }}
+{% endif %}
