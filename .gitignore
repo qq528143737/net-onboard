@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 运行产物
+web.log
+web.err.log
+*.log
+data/backups/
+data/discovered.json
+
+# 本地真实环境配置（含账号密码，别提交）
+config.local.yaml
+.env
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

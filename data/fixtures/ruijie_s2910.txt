@@ -1,0 +1,4 @@
+Ruijie Networks
+RGOS Version 12.5(1)B0601, Release(07161212)
+Copyright (c) 2000-2022 by Ruijie Networks Co., Ltd.
+Ruijie RG-S2910-24GT4XS-E Device, Compiled on Jul 16 2022

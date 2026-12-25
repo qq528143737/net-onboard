@@ -1,0 +1,47 @@
+[
+  {
+    "ip": "192.168.100.11",
+    "mac": "aa:bb:cc:00:11:01",
+    "open_ports": [22, 161],
+    "mgmt_ports": [22, 161],
+    "ssh_banner": "SSH-2.0-HuaweiSSH",
+    "vendor": "huawei",
+    "device_type": "huawei",
+    "display": "华为 Huawei",
+    "model": "S5720-28X-SI-AC",
+    "os_version": "5.170 (S5720 V200R019C10SPC500)",
+    "sys_name": "NEW-SW-01",
+    "confidence": "high",
+    "is_new": true
+  },
+  {
+    "ip": "192.168.100.12",
+    "mac": "aa:bb:cc:00:11:02",
+    "open_ports": [22, 161],
+    "mgmt_ports": [22, 161],
+    "ssh_banner": "SSH-2.0-H3C-1.0",
+    "vendor": "h3c",
+    "device_type": "hp_comware",
+    "display": "H3C 新华三",
+    "model": "S5130S-28P-EI",
+    "os_version": "7.1.070",
+    "sys_name": "NEW-SW-02",
+    "confidence": "high",
+    "is_new": true
+  },
+  {
+    "ip": "192.168.100.13",
+    "mac": "aa:bb:cc:00:11:03",
+    "open_ports": [22, 161],
+    "mgmt_ports": [22, 161],
+    "ssh_banner": "SSH-2.0-Ruijie",
+    "vendor": "ruijie",
+    "device_type": "ruijie_os",
+    "display": "锐捷 Ruijie",
+    "model": "RG-S2910-24GT4XS-E",
+    "os_version": "12.5(1)",
+    "sys_name": "NEW-SW-03",
+    "confidence": "high",
+    "is_new": true
+  }
+]

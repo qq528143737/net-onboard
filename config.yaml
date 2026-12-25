@@ -1,0 +1,46 @@
+# NetOnboard 配置
+# 默认 auto：自动跟随本机网段的扫描范围
+
+scan:
+  # auto = 自动取本机所有活动网卡的网段；也可写死，如 ["192.168.2.0/24"]
+  subnets: ["auto"]
+  ports: [22, 23, 161]
+  # 只开放 Web 的设备（家用路由/打印机）也会被发现，但排在后面并标记"仅Web"
+  extra_ports: [80, 443]
+  timeout: 0.6          # TCP 探测超时（秒）
+  workers: 64           # 并发线程数
+  icmp: true            # 是否先 ping 一轮（false 则只靠 TCP/SNMP 探测）
+  include_gateway: true # 是否把网关也纳入识别
+  max_hosts: 1024       # 单次扫描主机数上限，防止误扫大网段
+
+snmp:
+  community: "public"
+  timeout: 1.0
+  retries: 1
+  # 注意：只支持 SNMPv1/v2c。若设备仅开 v3，需后续扩展。
+
+credentials:
+  # 用于 SSH 登录识别 / 下发。生产环境请改走环境变量或 Vault，不要留在文件里。
+  # 也可用环境变量注入：NETONBOARD_USER / NETONBOARD_PASS
+  username: "admin"
+  password: "CHANGE_ME"
+  port: 22
+
+baseline:
+  ntp_server: "192.168.2.1"
+  syslog_server: "192.168.2.222"
+  snmp_location: "LAB-A"
+  mgmt_vlan: 100
+  admin_user: "netadmin"
+  admin_password: "CHANGE_ME_TOO"
+  domain_name: "lab.local"
+
+safety:
+  max_devices_per_run: 50
+  # true = 每台设备下发前必须确认；false = 直接批量执行（危险，仅测试用）
+  require_confirm: true
+
+netbox:
+  enabled: false
+  url: ""      # 如 http://192.168.2.10:8000
+  token: ""
